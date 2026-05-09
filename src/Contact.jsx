@@ -1,5 +1,7 @@
 import React, { useState } from 'react'
 
+const BACKEND_URL = 'http://localhost:5000' // ← change to Render URL when deploying
+
 const inputBase = {
   width: '100%',
   padding: '11px 16px',
@@ -129,16 +131,41 @@ const Contact = () => {
   })
   const [submitted, setSubmitted] = useState(false)
   const [loading, setLoading]     = useState(false)
+  const [errorMsg, setErrorMsg]   = useState('')
 
   const handleChange = (e) => setForm(prev => ({ ...prev, [e.target.name]: e.target.value }))
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
     setLoading(true)
-    setTimeout(() => {
+    setErrorMsg('')
+
+    try {
+      const res = await fetch(`${'http://localhost:5000'}/api/contact`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name:        form.name,
+          email:       form.email,
+          phone:       form.phone,
+          destination: `${form.country} — ${form.visa}`,
+          message:     form.message,
+        }),
+      })
+
+      const data = await res.json()
+
+      if (res.ok) {
+        setSubmitted(true)
+        setForm({ name: '', email: '', phone: '', country: '', visa: '', message: '' })
+      } else {
+        setErrorMsg(data.error || 'Something went wrong. Please try again.')
+      }
+    } catch (err) {
+      setErrorMsg('Could not reach the server. Make sure the backend is running.')
+    } finally {
       setLoading(false)
-      setSubmitted(true)
-    }, 1600)
+    }
   }
 
   return (
@@ -201,7 +228,7 @@ const Contact = () => {
               ))}
             </div>
 
-            {/* Social / availability badge */}
+            {/* Availability badge */}
             <div className="flex items-center gap-2 pt-2 border-t" style={{ borderColor: 'rgba(255,255,255,0.12)' }}>
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
@@ -211,7 +238,7 @@ const Contact = () => {
             </div>
           </div>
 
-          {/* Why contact us card */}
+          {/* Why choose us card */}
           <div className="rounded-2xl p-6 flex flex-col gap-3"
                style={{ background: '#eff6ff', border: '1.5px solid #dbeafe' }}>
             <p className="text-[10px] tracking-[0.3em] uppercase font-bold" style={{ color: '#2563eb' }}>Why Choose Us</p>
@@ -231,7 +258,6 @@ const Contact = () => {
              style={{ background: '#fff', border: '1.5px solid #dbeafe', boxShadow: '0 8px 40px rgba(37,99,235,0.08)' }}>
 
           {submitted ? (
-            /* Success state */
             <div className="flex flex-col items-center justify-center text-center py-16 gap-5">
               <div className="w-16 h-16 rounded-full flex items-center justify-center text-3xl"
                    style={{ background: '#eff6ff', border: '2px solid #2563eb' }}>
@@ -244,7 +270,7 @@ const Contact = () => {
                 Thank you for reaching out. Our team will contact you within 24 hours to discuss your visa requirements.
               </p>
               <button
-                onClick={() => { setSubmitted(false); setForm({ name:'', email:'', phone:'', country:'', visa:'', message:'' }) }}
+                onClick={() => setSubmitted(false)}
                 className="mt-2 px-6 py-2.5 rounded-full text-sm font-bold text-white transition-all duration-200 hover:opacity-90 active:scale-95"
                 style={{ background: '#1e3a8a' }}
               >
@@ -260,8 +286,8 @@ const Contact = () => {
 
               {/* Name + Phone */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <InputField label="Full Name"    name="name"  value={form.name}  onChange={handleChange} placeholder="e.g. Ahmed Raza"      required />
-                <InputField label="Phone Number" type="tel"   name="phone" value={form.phone} onChange={handleChange} placeholder="0333 000 0000"     required />
+                <InputField label="Full Name"    name="name"  value={form.name}  onChange={handleChange} placeholder="e.g. Ahmed Raza"  required />
+                <InputField label="Phone Number" type="tel"   name="phone" value={form.phone} onChange={handleChange} placeholder="0333 000 0000" required />
               </div>
 
               {/* Email */}
@@ -285,6 +311,14 @@ const Contact = () => {
                 placeholder="Briefly describe your situation and any questions you have..." required
               />
 
+              {/* Error message */}
+              {errorMsg && (
+                <div className="py-3 px-4 rounded-xl text-sm font-semibold"
+                     style={{ background: '#fee2e2', color: '#dc2626' }}>
+                  ❌ {errorMsg}
+                </div>
+              )}
+
               {/* Submit */}
               <button
                 type="submit"
@@ -293,6 +327,7 @@ const Contact = () => {
                 style={{
                   background: loading ? '#60a5fa' : 'linear-gradient(135deg,#1e3a8a,#2563eb)',
                   boxShadow: '0 4px 20px rgba(37,99,235,0.30)',
+                  cursor: loading ? 'not-allowed' : 'pointer',
                 }}
               >
                 {loading ? (

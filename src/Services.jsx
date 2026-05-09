@@ -11,6 +11,13 @@ const countries = [
   { name: 'Australia',      short: 'Australia', flag: '🇦🇺', visa: 'Skilled · Working Holiday · Student',        image: 'https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?w=800&q=80' },
 ]
 
+const scrollToContact = () => {
+  const contactSection = document.getElementById('contact')
+  if (contactSection) {
+    contactSection.scrollIntoView({ behavior: 'smooth' })
+  }
+}
+
 const CountryCard = ({ name, short, flag, visa, image }) => (
   <div
     className="relative overflow-hidden rounded-2xl cursor-pointer group"
@@ -43,10 +50,13 @@ const CountryCard = ({ name, short, flag, visa, image }) => (
     </div>
 
     <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-      <span className="px-5 py-2 rounded-full text-[11px] font-bold tracking-[0.2em] uppercase text-white translate-y-2 group-hover:translate-y-0 transition-transform duration-300"
-            style={{ background: 'rgba(255,255,255,0.15)', border: '1px solid rgba(255,255,255,0.35)', backdropFilter: 'blur(6px)' }}>
+      <button
+        onClick={scrollToContact}
+        className="px-5 py-2 rounded-full text-[11px] font-bold tracking-[0.2em] uppercase text-white translate-y-2 group-hover:translate-y-0 transition-transform duration-300"
+        style={{ background: 'rgba(255,255,255,0.15)', border: '1px solid rgba(255,255,255,0.35)', backdropFilter: 'blur(6px)' }}
+      >
         Apply Now →
-      </span>
+      </button>
     </div>
   </div>
 )
@@ -82,10 +92,14 @@ const Services = () => {
         <p className="text-sm mb-5" style={{ color: '#94a3b8' }}>
           Don't see your destination? We cover 50+ countries worldwide.
         </p>
-        <p className="text-sm mb-5 text-white font-bold p-2 rounded-md border w-80 bg-blue-900" >Contact us to get to your desired destination </p>
-       
-
+        <button
+          onClick={scrollToContact}
+          className="text-sm mb-5 text-white font-bold p-2 rounded-md border w-80 bg-blue-900 hover:bg-blue-800 transition-colors duration-300 cursor-pointer"
+        >
+          Contact us to get to your desired destination
+        </button>
       </div>
+
     </section>
   )
 }
