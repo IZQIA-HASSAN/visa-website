@@ -279,30 +279,9 @@ const Footer = () => {
               <p className='text-white/40 text-sm'>Get the latest immigration news & policy updates.</p>
             </div>
 
-            {subscribed ? (
-              <div className='flex items-center gap-2 text-blue-400 text-sm font-medium'>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                  <polyline points="20 6 9 17 4 12"/>
-                </svg>
-                You're subscribed!
-              </div>
-            ) : (
-              <form onSubmit={handleSubscribe} className='flex w-full md:w-auto'>
-                <input
-                  type='email'
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder='Enter your email'
-                  className='px-4 py-2.5 bg-white/8 border border-white/10 border-r-0 text-white text-sm placeholder-white/25 outline-none focus:border-blue-500 transition-colors duration-200 w-full md:w-64'
-                />
-                <button
-                  type='submit'
-                  className='px-5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold tracking-widest uppercase transition-colors duration-200 whitespace-nowrap'
-                >
-                  Subscribe
-                </button>
-              </form>
-            )}
+          <marquee behavior="scroll" direction="left" scrollamount="5" className='text-white text-xl font-bold w-full'>
+  Let's Connect and Shape your Future with our esteemed agency, where your dreams of global opportunities take flight! Contact us today to embark on your seamless immigration journey with confidence and ease. Your aspirations, our expertise – together, we make it happen!
+</marquee>
           </div>
 
           {/* Bottom bar */}
